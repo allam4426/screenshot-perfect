@@ -110,6 +110,7 @@ export type Database = {
           overview: string
           poster: string
           rating: number
+          release_date: string | null
           runtime: number
           title: string
           tmdb_id: number | null
@@ -131,6 +132,7 @@ export type Database = {
           overview?: string
           poster?: string
           rating?: number
+          release_date?: string | null
           runtime?: number
           title: string
           tmdb_id?: number | null
@@ -151,6 +153,7 @@ export type Database = {
           overview?: string
           poster?: string
           rating?: number
+          release_date?: string | null
           runtime?: number
           title?: string
           tmdb_id?: number | null

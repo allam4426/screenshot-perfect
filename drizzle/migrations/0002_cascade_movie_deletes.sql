@@ -1,0 +1,4 @@
+ALTER TABLE public.watchlists DROP CONSTRAINT watchlists_movie_id_fkey, ADD CONSTRAINT watchlists_movie_id_fkey FOREIGN KEY (movie_id) REFERENCES public.movies(id) ON DELETE CASCADE;
+ALTER TABLE public.watch_history DROP CONSTRAINT watch_history_movie_id_fkey, ADD CONSTRAINT watch_history_movie_id_fkey FOREIGN KEY (movie_id) REFERENCES public.movies(id) ON DELETE CASCADE;
+ALTER TABLE public.streaming_servers DROP CONSTRAINT streaming_servers_movie_id_fkey, ADD CONSTRAINT streaming_servers_movie_id_fkey FOREIGN KEY (movie_id) REFERENCES public.movies(id) ON DELETE CASCADE;
+ALTER TABLE public.seasons DROP CONSTRAINT seasons_movie_id_fkey, ADD CONSTRAINT seasons_movie_id_fkey FOREIGN KEY (movie_id) REFERENCES public.movies(id) ON DELETE CASCADE;

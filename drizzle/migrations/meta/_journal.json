@@ -8,6 +8,20 @@
       "when": 1796577450743,
       "tag": "0000_streaming_catalog_and_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796614357951,
+      "tag": "0001_tmdb_release_date_and_unique",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796614410328,
+      "tag": "0002_cascade_movie_deletes",
+      "breakpoints": true
     }
   ]
 }
