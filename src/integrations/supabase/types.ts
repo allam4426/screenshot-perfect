@@ -319,29 +319,35 @@ export type Database = {
       watch_history: {
         Row: {
           duration: number
+          episode: number | null
           episode_id: string | null
           id: string
           movie_id: string
           position: number
+          season: number | null
           updated_at: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
           duration?: number
+          episode?: number | null
           episode_id?: string | null
           id?: string
           movie_id: string
           position?: number
+          season?: number | null
           updated_at?: string
           user_id: string
         }
         Update: {
           duration?: number
+          episode?: number | null
           episode_id?: string | null
           id?: string
           movie_id?: string
           position?: number
+          season?: number | null
           updated_at?: string
           user_id?: string
         }

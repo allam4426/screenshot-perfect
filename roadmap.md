@@ -1,7 +1,7 @@
 # Flix movie roadmap
 - [ ] Cinematic homepage, original Flix movie brand, navigation and artwork
 - [ ] Movie details, browsing pages, live search and filters
-- [ ] Cloud catalog, accounts, profiles, watchlists and watch progress
+- [x] Cloud catalog, accounts, profiles, watchlists and watch progress (Continue Watching + resume)
 - [ ] Authorized-source player with HLS, real audio/subtitle options and resume
 - [ ] Secure admin catalog management, seasons/episodes, media and TMDB import
 - [ ] Verify mobile/desktop browsing and signed-in saved-list flow

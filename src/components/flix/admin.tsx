@@ -23,7 +23,7 @@ export function AdminPage() {
   const previewM = useMutation({ mutationFn: (id: number) => preview({ data: { tmdb_id: id, kind } }), onSuccess: setPicked, onError: e => toast.error(e.message) });
   const addM = useMutation({ mutationFn: (p: Preview) => add({ data: { tmdb_id: p.tmdb_id, kind: p.kind } }), onSuccess: async r => { await refresh(); toast.success(r.duplicate ? 'Already in your catalog' : 'Movie added'); setPicked(null); }, onError: e => toast.error(e.message) });
   const delM = useMutation({ mutationFn: (id: string) => remove({ data: { id } }), onSuccess: async () => { await refresh(); toast.success('Deleted'); }, onError: e => toast.error(e.message) });
-  const updM = useMutation({ mutationFn: (d: Parameters<typeof update>[0]['data']) => update({ data: d }), onSuccess: async () => { await refresh(); toast.success('Saved'); }, onError: e => toast.error(e.message) });
+  const updM = useMutation({ mutationFn: (d: { id: string; title: string; overview: string; featured: boolean; trending: boolean; tmdb_id: number | null }) => update({ data: d }), onSuccess: async () => { await refresh(); toast.success('Saved'); }, onError: e => toast.error(e.message) });
   if (!authReady) return <main className="page-width pt-40" />;
   if (!user) return <main className="page-width pt-40 text-center"><h1 className="text-3xl">Admins only</h1><Button className="mt-6" onClick={openAuth}>Sign in</Button></main>;
   if (!isAdmin) return <main className="page-width pt-40 text-center"><h1 className="text-3xl">Admins only</h1><p className="mt-3 text-muted-foreground">Your account can't manage movies.</p></main>;
