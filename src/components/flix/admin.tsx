@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { catalogOptions } from '@/lib/queries';
 import { addFromTmdb, deleteMovie, previewTmdb, searchTmdb, updateMovie } from '@/lib/tmdb.functions';
 import { useFlix } from './context';
+import { AdminSubscriptions } from './admin-subscriptions';
 import type { Movie } from '@/lib/catalog';
 type Kind = 'movie' | 'series';
 type Result = Awaited<ReturnType<typeof searchTmdb>>[number];
@@ -29,6 +30,7 @@ export function AdminPage() {
   if (!isAdmin) return <main className="page-width pt-40 text-center"><h1 className="text-3xl">Admins only</h1><p className="mt-3 text-muted-foreground">Your account can't manage movies.</p></main>;
   return <main className="page-width pt-28 pb-16 md:pt-36">
     <h1 className="text-3xl font-semibold">Manage Flix movie</h1>
+    <AdminSubscriptions />
     <section className="mt-8"><h2 className="text-xl">Add Movie from TMDB</h2>
       <form className="mt-4 flex flex-wrap gap-3" onSubmit={e => { e.preventDefault(); if (query.trim()) searchM.mutate(); }}>
         <select aria-label="Type" value={kind} onChange={e => setKind(e.target.value as Kind)}><option value="movie">Movie</option><option value="series">TV series</option></select>

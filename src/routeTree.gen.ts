@@ -20,6 +20,7 @@ import { Route as PopularRouteImport } from './routes/popular'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as SeriesRouteImport } from './routes/series'
+import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as TrendingRouteImport } from './routes/trending'
 import { Route as MovieIdRouteImport } from './routes/movie.$id'
 import { Route as WatchIdRouteImport } from './routes/watch.$id'
@@ -79,6 +80,11 @@ const SeriesRoute = SeriesRouteImport.update({
   path: '/series',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SubscribeRoute = SubscribeRouteImport.update({
+  id: '/subscribe',
+  path: '/subscribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrendingRoute = TrendingRouteImport.update({
   id: '/trending',
   path: '/trending',
@@ -107,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/series': typeof SeriesRoute
+  '/subscribe': typeof SubscribeRoute
   '/trending': typeof TrendingRoute
   '/movie/$id': typeof MovieIdRoute
   '/watch/$id': typeof WatchIdRoute
@@ -123,6 +130,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/series': typeof SeriesRoute
+  '/subscribe': typeof SubscribeRoute
   '/trending': typeof TrendingRoute
   '/movie/$id': typeof MovieIdRoute
   '/watch/$id': typeof WatchIdRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/search': typeof SearchRoute
   '/series': typeof SeriesRoute
+  '/subscribe': typeof SubscribeRoute
   '/trending': typeof TrendingRoute
   '/movie/$id': typeof MovieIdRoute
   '/watch/$id': typeof WatchIdRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/search'
     | '/series'
+    | '/subscribe'
     | '/trending'
     | '/movie/$id'
     | '/watch/$id'
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/search'
     | '/series'
+    | '/subscribe'
     | '/trending'
     | '/movie/$id'
     | '/watch/$id'
@@ -190,6 +201,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/search'
     | '/series'
+    | '/subscribe'
     | '/trending'
     | '/movie/$id'
     | '/watch/$id'
@@ -207,6 +219,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   SearchRoute: typeof SearchRoute
   SeriesRoute: typeof SeriesRoute
+  SubscribeRoute: typeof SubscribeRoute
   TrendingRoute: typeof TrendingRoute
   MovieIdRoute: typeof MovieIdRoute
   WatchIdRoute: typeof WatchIdRoute
@@ -291,6 +304,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeriesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/subscribe': {
+      id: '/subscribe'
+      path: '/subscribe'
+      fullPath: '/subscribe'
+      preLoaderRoute: typeof SubscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trending': {
       id: '/trending'
       path: '/trending'
@@ -327,6 +347,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   SearchRoute: SearchRoute,
   SeriesRoute: SeriesRoute,
+  SubscribeRoute: SubscribeRoute,
   TrendingRoute: TrendingRoute,
   MovieIdRoute: MovieIdRoute,
   WatchIdRoute: WatchIdRoute,

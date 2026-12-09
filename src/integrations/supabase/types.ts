@@ -264,6 +264,58 @@ export type Database = {
           },
         ]
       }
+      subscriptions: {
+        Row: {
+          admin_note: string | null
+          amount: number
+          approved_at: string | null
+          bank: string
+          created_at: string
+          currency: string
+          email: string
+          expires_at: string | null
+          id: string
+          plan: string
+          reference: string
+          slip_path: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount: number
+          approved_at?: string | null
+          bank: string
+          created_at?: string
+          currency: string
+          email?: string
+          expires_at?: string | null
+          id?: string
+          plan: string
+          reference?: string
+          slip_path: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount?: number
+          approved_at?: string | null
+          bank?: string
+          created_at?: string
+          currency?: string
+          email?: string
+          expires_at?: string | null
+          id?: string
+          plan?: string
+          reference?: string
+          slip_path?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       subtitles: {
         Row: {
           id: string
