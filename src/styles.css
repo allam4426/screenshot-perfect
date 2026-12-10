@@ -61,6 +61,7 @@
 .shelf-track::-webkit-scrollbar { display: none; }
 .poster-card { position: relative; min-width: 0; scroll-snap-align: start; }
 .poster-image { aspect-ratio: 2/3; width: 100%; object-fit: cover; border-radius: 6px; transition: transform .3s, filter .3s; }
+.poster-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: var(--secondary); color: var(--muted-foreground); font-size: 11px; }
 .poster-link { display: block; position: relative; overflow: hidden; border-radius: 6px; }
 .poster-link:hover .poster-image { transform: scale(1.05); filter: brightness(.7); }
 .poster-overlay { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transition: opacity .3s; }

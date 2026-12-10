@@ -42,7 +42,7 @@ export function EmbedPlayer({ movie, tmdbId }: { movie: Movie; tmdbId: number })
     return () => window.removeEventListener('message', onMsg);
   }, []);
   useEffect(() => {
-    if (!user || state !== 'ready') return;
+    if (!user || state !== 'ready' || movie.id.startsWith('tmdb-')) return;
     const save = async () => {
       if (pos.current <= 0) return;
       await supabase.from('watch_history').upsert({ user_id: user.id, movie_id: movie.id, episode_id: null, season: series ? season : null, episode: series ? episode : null, position: Math.min(pos.current, dur.current), duration: dur.current, updated_at: new Date().toISOString() }, { onConflict: 'user_id,movie_id' });
