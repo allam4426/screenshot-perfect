@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep external-host social sign-in in `src/lib/social-auth.ts` using the SDK's configured published broker; external hosts lack the managed relative OAuth proxy. Do not edit generated integration files.
