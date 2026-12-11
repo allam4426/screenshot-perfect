@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep external-host social sign-in in `src/lib/social-auth.ts` using the SDK's configured published broker; external hosts lack the managed relative OAuth proxy. Do not edit generated integration files.
+- D1 credentials use Web Crypto PBKDF2-SHA256 with a per-password salt and opaque random sessions whose digests are stored; this works in Workers without Node-only hashing libraries.
+- D1 frontend requests use the same-origin `d1Api` transport with Bearer headers and no-store responses; never put passwords or session tokens in URLs.

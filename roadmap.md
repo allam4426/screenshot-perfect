@@ -1,4 +1,8 @@
 # Flix movie roadmap
+- [x] Prepare Workers-compatible PBKDF2 password hashing, opaque session token utilities, and same-origin API transport
+- [ ] Add D1 signup/login/session/my-list routes — blocked on existing D1 table definitions
+- [ ] Replace existing backend calls with D1 APIs — blocked on profile requirements and schemas for catalog, subscriptions, and playback data
+- [ ] Verify D1 signup → login → add/read/delete saved title on the deployed Worker — blocked on DB binding access
 - [ ] Cinematic homepage, original Flix movie brand, navigation and artwork
 - [ ] Movie details, browsing pages, live search and filters
 - [ ] Full TMDB movie and series catalogue with on-demand pages, remote details and playback
