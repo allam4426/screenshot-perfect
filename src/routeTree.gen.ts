@@ -22,6 +22,11 @@ import { Route as SearchRouteImport } from './routes/search'
 import { Route as SeriesRouteImport } from './routes/series'
 import { Route as SubscribeRouteImport } from './routes/subscribe'
 import { Route as TrendingRouteImport } from './routes/trending'
+import { Route as ApiLoginRouteImport } from './routes/api/login'
+import { Route as ApiMyListRouteImport } from './routes/api/my-list'
+import { Route as ApiSessionRouteImport } from './routes/api/session'
+import { Route as ApiSignupRouteImport } from './routes/api/signup'
+import { Route as ApiWatchHistoryRouteImport } from './routes/api/watch-history'
 import { Route as MovieIdRouteImport } from './routes/movie.$id'
 import { Route as WatchIdRouteImport } from './routes/watch.$id'
 
@@ -90,6 +95,31 @@ const TrendingRoute = TrendingRouteImport.update({
   path: '/trending',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiLoginRoute = ApiLoginRouteImport.update({
+  id: '/api/login',
+  path: '/api/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMyListRoute = ApiMyListRouteImport.update({
+  id: '/api/my-list',
+  path: '/api/my-list',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSessionRoute = ApiSessionRouteImport.update({
+  id: '/api/session',
+  path: '/api/session',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiSignupRoute = ApiSignupRouteImport.update({
+  id: '/api/signup',
+  path: '/api/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiWatchHistoryRoute = ApiWatchHistoryRouteImport.update({
+  id: '/api/watch-history',
+  path: '/api/watch-history',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MovieIdRoute = MovieIdRouteImport.update({
   id: '/movie/$id',
   path: '/movie/$id',
@@ -115,6 +145,11 @@ export interface FileRoutesByFullPath {
   '/series': typeof SeriesRoute
   '/subscribe': typeof SubscribeRoute
   '/trending': typeof TrendingRoute
+  '/api/login': typeof ApiLoginRoute
+  '/api/my-list': typeof ApiMyListRoute
+  '/api/session': typeof ApiSessionRoute
+  '/api/signup': typeof ApiSignupRoute
+  '/api/watch-history': typeof ApiWatchHistoryRoute
   '/movie/$id': typeof MovieIdRoute
   '/watch/$id': typeof WatchIdRoute
 }
@@ -132,6 +167,11 @@ export interface FileRoutesByTo {
   '/series': typeof SeriesRoute
   '/subscribe': typeof SubscribeRoute
   '/trending': typeof TrendingRoute
+  '/api/login': typeof ApiLoginRoute
+  '/api/my-list': typeof ApiMyListRoute
+  '/api/session': typeof ApiSessionRoute
+  '/api/signup': typeof ApiSignupRoute
+  '/api/watch-history': typeof ApiWatchHistoryRoute
   '/movie/$id': typeof MovieIdRoute
   '/watch/$id': typeof WatchIdRoute
 }
@@ -150,6 +190,11 @@ export interface FileRoutesById {
   '/series': typeof SeriesRoute
   '/subscribe': typeof SubscribeRoute
   '/trending': typeof TrendingRoute
+  '/api/login': typeof ApiLoginRoute
+  '/api/my-list': typeof ApiMyListRoute
+  '/api/session': typeof ApiSessionRoute
+  '/api/signup': typeof ApiSignupRoute
+  '/api/watch-history': typeof ApiWatchHistoryRoute
   '/movie/$id': typeof MovieIdRoute
   '/watch/$id': typeof WatchIdRoute
 }
@@ -169,6 +214,11 @@ export interface FileRouteTypes {
     | '/series'
     | '/subscribe'
     | '/trending'
+    | '/api/login'
+    | '/api/my-list'
+    | '/api/session'
+    | '/api/signup'
+    | '/api/watch-history'
     | '/movie/$id'
     | '/watch/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -186,6 +236,11 @@ export interface FileRouteTypes {
     | '/series'
     | '/subscribe'
     | '/trending'
+    | '/api/login'
+    | '/api/my-list'
+    | '/api/session'
+    | '/api/signup'
+    | '/api/watch-history'
     | '/movie/$id'
     | '/watch/$id'
   id:
@@ -203,6 +258,11 @@ export interface FileRouteTypes {
     | '/series'
     | '/subscribe'
     | '/trending'
+    | '/api/login'
+    | '/api/my-list'
+    | '/api/session'
+    | '/api/signup'
+    | '/api/watch-history'
     | '/movie/$id'
     | '/watch/$id'
   fileRoutesById: FileRoutesById
@@ -221,6 +281,11 @@ export interface RootRouteChildren {
   SeriesRoute: typeof SeriesRoute
   SubscribeRoute: typeof SubscribeRoute
   TrendingRoute: typeof TrendingRoute
+  ApiLoginRoute: typeof ApiLoginRoute
+  ApiMyListRoute: typeof ApiMyListRoute
+  ApiSessionRoute: typeof ApiSessionRoute
+  ApiSignupRoute: typeof ApiSignupRoute
+  ApiWatchHistoryRoute: typeof ApiWatchHistoryRoute
   MovieIdRoute: typeof MovieIdRoute
   WatchIdRoute: typeof WatchIdRoute
 }
@@ -318,6 +383,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrendingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/login': {
+      id: '/api/login'
+      path: '/api/login'
+      fullPath: '/api/login'
+      preLoaderRoute: typeof ApiLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/my-list': {
+      id: '/api/my-list'
+      path: '/api/my-list'
+      fullPath: '/api/my-list'
+      preLoaderRoute: typeof ApiMyListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/session': {
+      id: '/api/session'
+      path: '/api/session'
+      fullPath: '/api/session'
+      preLoaderRoute: typeof ApiSessionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/signup': {
+      id: '/api/signup'
+      path: '/api/signup'
+      fullPath: '/api/signup'
+      preLoaderRoute: typeof ApiSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/watch-history': {
+      id: '/api/watch-history'
+      path: '/api/watch-history'
+      fullPath: '/api/watch-history'
+      preLoaderRoute: typeof ApiWatchHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/movie/$id': {
       id: '/movie/$id'
       path: '/movie/$id'
@@ -349,6 +449,11 @@ const rootRouteChildren: RootRouteChildren = {
   SeriesRoute: SeriesRoute,
   SubscribeRoute: SubscribeRoute,
   TrendingRoute: TrendingRoute,
+  ApiLoginRoute: ApiLoginRoute,
+  ApiMyListRoute: ApiMyListRoute,
+  ApiSessionRoute: ApiSessionRoute,
+  ApiSignupRoute: ApiSignupRoute,
+  ApiWatchHistoryRoute: ApiWatchHistoryRoute,
   MovieIdRoute: MovieIdRoute,
   WatchIdRoute: WatchIdRoute,
 }
